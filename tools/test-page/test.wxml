@@ -1,0 +1,65 @@
+<view class="test-page">
+
+  <view class="test-header">
+    <text class="test-title">测试数据生成器</text>
+  </view>
+
+  <!-- 参数设置 -->
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">生成数量</text>
+      <input class="form-input" type="number" value="{{testCount}}" bindinput="onCountChange" />
+    </view>
+
+    <view class="form-item switch-item">
+      <text class="form-label">清空现有数据</text>
+      <switch class="form-switch" checked="{{clearExisting}}" bindchange="onSwitchChange" />
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="button-section">
+    <button class="test-btn" bindtap="generateTestData" disabled="{{loading}}">
+      <text wx:if="{{loading}}">生成中...</text>
+      <text wx:else>生成测试数据</text>
+    </button>
+
+    <button class="clear-btn" bindtap="clearAllData" disabled="{{loading}}">
+      清空所有数据
+    </button>
+
+    <button class="init-btn" bindtap="initCategories" disabled="{{loading}}">
+      初始化类目
+    </button>
+  </view>
+
+  <!-- 结果显示 -->
+  <view wx:if="{{result}}" class="result-section">
+    <text class="result-title">执行结果：</text>
+    <text class="result-text">{{result}}</text>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="nav-section">
+    <text class="nav-title">快捷入口</text>
+    <view class="nav-list">
+      <text class="nav-item" bindtap="goHome">🏠 首页</text>
+      <text class="nav-item" bindtap="goRecord">📝 记账</text>
+      <text class="nav-item" bindtap="goCategory">📁 类目</text>
+      <text class="nav-item" bindtap="goStatistics">📊 统计</text>
+    </view>
+  </view>
+
+  <!-- 使用说明 -->
+  <view class="tips-section">
+    <text class="tips-title">使用说明</text>
+    <text class="tips-text">
+1. 首次使用请先点击"初始化类目"
+2. 生成数量建议：50-100条
+3. 测试数据包含最近6个月的随机账单
+4. 包含各类支出和收入记录
+5. 生成后可在首页、统计页查看效果
+    </text>
+  </view>
+
+</view>

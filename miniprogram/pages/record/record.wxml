@@ -1,0 +1,137 @@
+<view class="record-page">
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container flex-center">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 错误提示 -->
+  <view wx:if="{{error && !loading}}" class="error-banner">
+    <text class="error-text">{{error}}</text>
+    <button class="error-retry" bindtap="initAndLoad">重试</button>
+  </view>
+
+  <view wx:else class="record-content">
+
+    <!-- 收支类型切换 -->
+    <view class="type-switcher">
+      <view
+        class="type-tab {{recordType === 'expense' ? 'type-tab-active' : ''}}"
+        data-type="expense"
+        bindtap="switchType"
+      >
+        <text>支出</text>
+      </view>
+      <view
+        class="type-tab {{recordType === 'income' ? 'type-tab-active' : ''}}"
+        data-type="income"
+        bindtap="switchType"
+      >
+        <text>收入</text>
+      </view>
+    </view>
+
+    <!-- 金额输入 -->
+    <view class="amount-section">
+      <text class="amount-symbol">¥</text>
+      <input
+        class="amount-input"
+        type="digit"
+        placeholder="0.00"
+        value="{{amount}}"
+        bindinput="onAmountInput"
+        focus="{{true}}"
+      />
+    </view>
+
+    <!-- 类目选择 -->
+    <view class="category-section">
+      <view class="section-label">类目</view>
+
+      <!-- 已选择的类目显示 -->
+      <view wx:if="{{selectedCategory}}" class="selected-category">
+        <text class="selected-category-icon">{{selectedCategory.icon}}</text>
+        <text class="selected-category-name">{{selectedCategory.name}}</text>
+        <text class="change-hint">点击切换</text>
+      </view>
+
+      <view wx:if="{{showSubCategory && parentCategory}}" class="sub-category-view">
+        <view class="sub-category-header">
+          <text class="back-btn" bindtap="backToParentCategories">← {{parentCategory.name}}</text>
+        </view>
+        <view class="category-grid">
+          <view
+            wx:for="{{parentCategory.children}}"
+            wx:key="_id"
+            class="category-item {{selectedCategory && selectedCategory._id === item._id ? 'category-item-selected' : ''}}"
+            data-id="{{item._id}}"
+            bindtap="selectSubCategory"
+          >
+            <text class="category-icon">{{item.icon}}</text>
+            <text class="category-name">{{item.name}}</text>
+          </view>
+          <view class="category-item category-manage" bindtap="goCategoryManage">
+            <text class="category-icon">⚙️</text>
+            <text class="category-name">管理类目</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 一级类目网格 -->
+      <view wx:else class="category-grid">
+        <view
+          wx:for="{{categories}}"
+          wx:key="_id"
+          class="category-item {{selectedCategory && selectedCategory._id === item._id ? 'category-item-selected' : ''}}"
+          data-id="{{item._id}}"
+          bindtap="selectCategory"
+        >
+          <text class="category-icon">{{item.icon}}</text>
+          <text class="category-name">{{item.name}}</text>
+          <text wx:if="{{item.children && item.children.length > 0}}" class="category-expand">›</text>
+        </view>
+        <view class="category-item category-manage" bindtap="goCategoryManage">
+          <text class="category-icon">⚙️</text>
+          <text class="category-name">管理类目</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 日期选择 -->
+    <view class="date-section">
+      <view class="section-label">日期</view>
+      <picker mode="date" value="{{date}}" bindchange="onDateChange">
+        <view class="date-picker">
+          <text class="date-value">{{dateString}}</text>
+          <text class="date-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 备注输入 -->
+    <view class="note-section">
+      <view class="section-label">备注</view>
+      <input
+        class="note-input"
+        type="text"
+        placeholder="添加备注..."
+        value="{{note}}"
+        maxlength="200"
+        bindinput="onNoteInput"
+      />
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <view
+        class="submit-btn {{!canSubmit ? 'submit-btn-disabled' : ''}}"
+        bindtap="submit"
+      >
+        <text wx:if="{{submitting}}">提交中...</text>
+        <text wx:elif="{{isEdit}}">✓ 保存修改</text>
+        <text wx:else>✓ 确认记账</text>
+      </view>
+    </view>
+
+  </view>
+</view>

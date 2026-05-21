@@ -1,0 +1,249 @@
+/* pages/record/record.wxss */
+/* Notion 风格，浅绿色主色调 */
+
+.record-page {
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  padding: 0 24rpx 40rpx;
+}
+
+/* === 加载状态 === */
+.loading-container {
+  min-height: 60vh;
+}
+.loading-text {
+  color: #787774;
+  font-size: 28rpx;
+}
+
+/* === 错误提示 === */
+.error-banner {
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin: 32rpx 0;
+  text-align: center;
+}
+.error-text {
+  color: #DC2626;
+  font-size: 28rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+.error-retry {
+  display: inline-block;
+  padding: 8rpx 32rpx;
+  background-color: #DC2626;
+  color: white;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+/* === 收支类型切换 === */
+.type-switcher {
+  display: flex;
+  background-color: #F7F7F5;
+  border-radius: 10rpx;
+  padding: 4rpx;
+  margin: 24rpx 0 32rpx;
+}
+.type-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 30rpx;
+  color: #787774;
+  border-radius: 8rpx;
+  transition: all 0.2s ease;
+}
+.type-tab-active {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+  font-weight: 600;
+}
+
+/* === 金额输入 === */
+.amount-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 0;
+  border-bottom: 1px solid #E9E9E7;
+  margin-bottom: 32rpx;
+}
+.amount-symbol {
+  font-size: 48rpx;
+  color: #37352F;
+  margin-right: 12rpx;
+  font-weight: 600;
+}
+.amount-input {
+  font-size: 64rpx;
+  color: #37352F;
+  font-weight: 600;
+  text-align: left;
+  min-width: 200rpx;
+  line-height: 120rpx;
+  height: 120rpx;
+}
+
+/* === 公共section === */
+.section-label {
+  font-size: 26rpx;
+  color: #787774;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+/* === 类目选择 === */
+.category-section {
+  margin-bottom: 32rpx;
+}
+.selected-category {
+  display: flex;
+  align-items: center;
+  background-color: #E8F5E9;
+  border: 1px solid #C8E6C9;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 16rpx;
+}
+.selected-category-icon {
+  font-size: 36rpx;
+  margin-right: 12rpx;
+}
+.selected-category-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #2E7D32;
+  font-weight: 500;
+}
+.change-hint {
+  font-size: 24rpx;
+  color: #A5D6A7;
+}
+
+/* 子类目视图头部 */
+.sub-category-header {
+  margin-bottom: 16rpx;
+}
+.back-btn {
+  font-size: 28rpx;
+  color: #4CAF50;
+  font-weight: 500;
+  padding: 8rpx 0;
+  display: inline-block;
+}
+
+/* 类目网格 */
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: calc(25% - 12rpx);
+  aspect-ratio: 1;
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+  border: 2rpx solid transparent;
+  box-sizing: border-box;
+  position: relative;
+  transition: all 0.15s ease;
+}
+.category-item:active {
+  background-color: #E8F5E9;
+}
+.category-item-selected {
+  background-color: #E8F5E9;
+  border-color: #81C784;
+}
+.category-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+.category-name {
+  font-size: 24rpx;
+  color: #37352F;
+}
+.category-expand {
+  position: absolute;
+  top: 8rpx;
+  right: 12rpx;
+  font-size: 28rpx;
+  color: #A5D6A7;
+}
+
+.category-manage {
+  border: 2rpx dashed #C8E6C9;
+  background-color: #FFFFFF;
+}
+
+/* === 日期选择 === */
+.date-section {
+  margin-bottom: 32rpx;
+}
+.date-picker {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #F7F7F5;
+  border-radius: 10rpx;
+}
+.date-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #37352F;
+}
+.date-arrow {
+  font-size: 32rpx;
+  color: #A5D6A7;
+}
+
+/* === 备注输入 === */
+.note-section {
+  margin-bottom: 48rpx;
+}
+.note-input {
+  padding: 24rpx 20rpx;
+  background-color: #F7F7F5;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #37352F;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 80rpx;
+}
+.note-input::placeholder {
+  color: #BFBFBA;
+}
+
+/* === 提交按钮 === */
+.submit-section {
+  padding-bottom: 40rpx;
+}
+.submit-btn {
+  width: 100%;
+  padding: 28rpx 0;
+  background-color: #81C784;
+  color: white;
+  font-size: 32rpx;
+  font-weight: 600;
+  border: none;
+  border-radius: 12rpx;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.submit-btn:active {
+  opacity: 0.8;
+}
+.submit-btn-disabled {
+  background-color: #C8E6C9;
+  color: #FFFFFF;
+  pointer-events: none;
+}

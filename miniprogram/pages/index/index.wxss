@@ -1,0 +1,303 @@
+/* pages/index/index.wxss */
+/* Notion 风格，浅绿色主色调 */
+
+.index-page {
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  padding: 0 24rpx 120rpx;
+}
+
+/* === 加载状态 === */
+.loading-container {
+  min-height: 60vh;
+}
+.loading-text {
+  color: #787774;
+  font-size: 28rpx;
+}
+
+/* === 错误提示 === */
+.error-banner {
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin: 32rpx 24rpx;
+  text-align: center;
+}
+.error-text {
+  color: #DC2626;
+  font-size: 28rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+.error-retry {
+  display: inline-block;
+  padding: 8rpx 32rpx;
+  background-color: #DC2626;
+  color: white;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+/* === 主要内容 === */
+.index-content {
+  padding-top: 24rpx;
+}
+
+/* === 顶部标题 === */
+.header {
+  padding: 24rpx 0;
+}
+.header-title {
+  font-size: 36rpx;
+  color: #37352F;
+  font-weight: 600;
+}
+
+/* === 资产卡片 === */
+.overview-card {
+  background-color: #E8F5E9;
+  border: 1px solid #81C784;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+.overview-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+.overview-item {
+  flex: 1;
+  text-align: center;
+}
+.overview-label {
+  font-size: 24rpx;
+  color: #787774;
+  display: block;
+  margin-bottom: 12rpx;
+}
+.overview-value {
+  font-size: 32rpx;
+  color: #37352F;
+  font-weight: 600;
+  display: block;
+}
+.overview-divider {
+  width: 1px;
+  height: 60rpx;
+  background-color: #C8E6C9;
+}
+.overview-balance {
+  background-color: #C8E6C9;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  text-align: center;
+  margin-bottom: 16rpx;
+}
+.balance-label {
+  font-size: 24rpx;
+  color: #4CAF50;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.balance-value {
+  font-size: 40rpx;
+  color: #2E7D32;
+  font-weight: 700;
+}
+.overview-count {
+  text-align: center;
+}
+.count-text {
+  font-size: 22rpx;
+  color: #A5D6A7;
+}
+
+/* === 累计统计卡片 === */
+.summary-card {
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+.summary-title {
+  font-size: 26rpx;
+  color: #787774;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+}
+.summary-item {
+  flex: 1;
+  text-align: center;
+}
+.summary-number {
+  font-size: 28rpx;
+  color: #37352F;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.summary-desc {
+  font-size: 22rpx;
+  color: #787774;
+}
+
+/* === 最近记录 === */
+.recent-section {
+  margin-bottom: 32rpx;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+}
+.section-title {
+  font-size: 28rpx;
+  color: #37352F;
+  font-weight: 600;
+}
+.section-more {
+  font-size: 24rpx;
+  color: #4CAF50;
+}
+.recent-list {
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+}
+.recent-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  border-bottom: 1px solid #E9E9E7;
+  min-height: 104rpx;
+}
+.recent-item:last-child {
+  border-bottom: none;
+}
+.recent-left {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+}
+.recent-icon {
+  width: 44rpx;
+  height: 44rpx;
+  background-color: #E8F5E9;
+  border-radius: 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+.recent-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+  min-width: 0;
+  flex: 1;
+}
+.recent-category {
+  font-size: 26rpx;
+  color: #37352F;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.recent-note-text {
+  font-size: 22rpx;
+  color: #BFBFBA;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 280rpx;
+  line-height: 1.2;
+}
+.recent-date {
+  font-size: 22rpx;
+  color: #787774;
+  line-height: 1.2;
+}
+.recent-amount {
+  font-size: 34rpx;
+  color: #37352F;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+/* === 空态 === */
+.empty-state {
+  text-align: center;
+  padding: 48rpx 0;
+}
+.empty-icon {
+  font-size: 48rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+.empty-text {
+  font-size: 28rpx;
+  color: #787774;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.empty-hint {
+  font-size: 24rpx;
+  color: #BFBFBA;
+}
+
+/* === 快捷入口 === */
+.quick-actions {
+  margin-bottom: 24rpx;
+}
+.action-btn {
+  display: flex;
+  align-items: center;
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+.action-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+.action-text {
+  font-size: 28rpx;
+  color: #37352F;
+}
+
+/* === 悬浮录入按钮 === */
+.fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 120rpx;
+  width: 96rpx;
+  height: 96rpx;
+  background-color: #4CAF50;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(76, 175, 80, 0.3);
+  z-index: 999;
+}
+.fab-icon {
+  color: white;
+  font-size: 48rpx;
+  font-weight: 600;
+}
+.fab:active {
+  opacity: 0.8;
+  transform: scale(0.95);
+}

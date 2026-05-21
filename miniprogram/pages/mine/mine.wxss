@@ -1,0 +1,264 @@
+/* pages/mine/mine.wxss */
+
+/* === 页面基础 === */
+.mine-page {
+  min-height: 100vh;
+  background-color: #F6F6F6;
+  padding-bottom: 40rpx;
+}
+
+/* === 用户卡片 === */
+.user-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 24rpx 32rpx;
+  background-color: #FFFFFF;
+}
+.user-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  background-color: #E8F5E9;
+  margin-bottom: 20rpx;
+}
+.user-name {
+  font-size: 36rpx;
+  color: #37352F;
+  font-weight: 600;
+}
+
+/* === 数据统计 === */
+.stats-row {
+  display: flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  margin: 16rpx 0;
+  padding: 24rpx 0;
+}
+.stats-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stats-number {
+  font-size: 40rpx;
+  color: #2E7D32;
+  font-weight: 700;
+}
+.stats-label {
+  font-size: 24rpx;
+  color: #787774;
+  margin-top: 8rpx;
+}
+.stats-divider {
+  width: 1px;
+  height: 60rpx;
+  background-color: #E9E9E7;
+}
+
+/* === 菜单列表 === */
+.menu-list {
+  background-color: #FFFFFF;
+  margin-top: 16rpx;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1px solid #F0F0F0;
+}
+.menu-item:last-child {
+  border-bottom: none;
+}
+.menu-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #37352F;
+}
+.menu-arrow {
+  font-size: 32rpx;
+  color: #BFBFBA;
+}
+
+/* === 退出登录 === */
+.logout-section {
+  margin-top: 48rpx;
+  padding: 0 24rpx;
+}
+.logout-btn {
+  width: 100%;
+  padding: 24rpx 0;
+  background-color: #FFFFFF;
+  color: #999;
+  font-size: 28rpx;
+  border: 1px solid #E9E9E7;
+  border-radius: 12rpx;
+  text-align: center;
+}
+
+/* === 空态 === */
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+}
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* ========================================
+   底部授权弹层
+   ======================================== */
+
+/* 遮罩 */
+.auth-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* 弹层主体 */
+.auth-sheet {
+  width: 100%;
+  background-color: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 48rpx 40rpx 80rpx;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.auth-title {
+  display: block;
+  font-size: 36rpx;
+  color: #37352F;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12rpx;
+}
+
+.auth-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #787774;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+/* 头像选择 */
+.auth-avatar-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 36rpx;
+  width: 100%;
+}
+
+.auth-avatar-btn {
+  width: 180rpx;
+  height: 180rpx;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  border-radius: 90rpx;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: normal;
+}
+
+.auth-avatar-btn::after {
+  border: none;
+}
+
+.auth-avatar-img {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 90rpx;
+  background-color: #E8F5E9;
+}
+
+.auth-avatar-placeholder {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 90rpx;
+  background-color: #E8F5E9;
+  border: 3rpx dashed #81C784;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.auth-avatar-icon {
+  font-size: 56rpx;
+  margin-bottom: 4rpx;
+}
+
+.auth-avatar-hint {
+  font-size: 22rpx;
+  color: #81C784;
+  line-height: 1.2;
+}
+
+/* 昵称输入 */
+.auth-nickname-wrap {
+  margin-bottom: 40rpx;
+  padding: 0 24rpx;
+}
+
+.auth-nickname-input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 28rpx;
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  color: #37352F;
+  text-align: center;
+  box-sizing: border-box;
+  line-height: 88rpx;
+}
+
+/* 确认按钮 */
+.auth-confirm-btn {
+  width: 100%;
+  padding: 28rpx 0;
+  background-color: #4CAF50;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  border: none;
+  border-radius: 12rpx;
+  text-align: center;
+}
+
+.auth-confirm-btn::after {
+  border: none;
+}
+
+.auth-confirm-disabled {
+  background-color: #C8E6C9;
+  color: #FFFFFF;
+}

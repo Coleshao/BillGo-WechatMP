@@ -1,0 +1,342 @@
+/* pages/category/category.wxss */
+
+.category-page {
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  padding: 24rpx 24rpx 160rpx;
+}
+
+/* === 加载 & 错误 === */
+.loading-container {
+  min-height: 60vh;
+}
+.loading-text {
+  color: #787774;
+  font-size: 28rpx;
+}
+.error-banner {
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin: 32rpx 0;
+  text-align: center;
+}
+.error-text {
+  color: #DC2626;
+  font-size: 28rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+.error-retry {
+  display: inline-block;
+  padding: 8rpx 32rpx;
+  background-color: #DC2626;
+  color: white;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+/* === 类目树 === */
+.tree-wrap {
+  margin-top: 8rpx;
+}
+.cat-group {
+  margin-bottom: 8rpx;
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+/* === 类目行 === */
+.cat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+}
+.cat-parent {
+  background-color: #F7F7F5;
+  border-bottom: 1px solid #E9E9E7;
+}
+.cat-child {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E9E9E7;
+  padding-left: 48rpx;
+}
+.cat-child:last-child {
+  border-bottom: none;
+}
+
+.cat-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+/* === 操作按钮 === */
+.act-btn {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+  line-height: 44rpx;
+  text-align: center;
+}
+.act-del {
+  background-color: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+}
+.act-add {
+  background-color: #E8F5E9;
+  color: #4CAF50;
+  border: 1px solid #C8E6C9;
+}
+
+/* === 图标 & 名称 === */
+.cat-icon {
+  font-size: 32rpx;
+  margin-right: 14rpx;
+  flex-shrink: 0;
+}
+.cat-name {
+  font-size: 28rpx;
+  color: #37352F;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sys-tag {
+  font-size: 20rpx;
+  color: #BFBFBA;
+  background-color: #E9E9E7;
+  padding: 2rpx 8rpx;
+  border-radius: 4rpx;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+/* === 内联新增表单 === */
+.inline-form {
+  padding: 20rpx 24rpx;
+  background-color: #FFFFFF;
+  border-top: 1px solid #E9E9E7;
+}
+.inline-add-top .inline-form {
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+}
+.inline-input {
+  width: 100%;
+  height: 72rpx;
+  background-color: #F7F7F5;
+  border: 1px solid #E9E9E7;
+  border-radius: 8rpx;
+  padding: 0 16rpx;
+  font-size: 28rpx;
+  color: #37352F;
+  box-sizing: border-box;
+  margin-bottom: 16rpx;
+}
+.icon-input {
+  font-size: 32rpx;
+  letter-spacing: 2rpx;
+}
+
+.inline-icons {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+  white-space: nowrap;
+  overflow-x: auto;
+  padding-bottom: 8rpx;
+}
+.inline-icon-item {
+  width: 56rpx;
+  height: 56rpx;
+  background-color: #F7F7F5;
+  border: 2rpx solid transparent;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 28rpx;
+}
+.inline-icon-active {
+  background-color: #E8F5E9;
+  border-color: #4CAF50;
+}
+
+.inline-btns {
+  display: flex;
+  gap: 16rpx;
+}
+.inline-confirm {
+  flex: 1;
+  height: 64rpx;
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.inline-cancel {
+  flex: 1;
+  height: 64rpx;
+  background-color: #F7F7F5;
+  color: #787774;
+  border: 1px solid #E9E9E7;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === 底部悬浮添加按钮 === */
+.fab {
+  position: fixed;
+  right: 32rpx;
+  bottom: 120rpx;
+  width: 96rpx;
+  height: 96rpx;
+  background-color: #4CAF50;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(76, 175, 80, 0.3);
+  z-index: 999;
+}
+.fab-icon {
+  color: white;
+  font-size: 48rpx;
+  font-weight: 600;
+}
+.fab:active {
+  opacity: 0.8;
+  transform: scale(0.95);
+}
+
+/* === 编辑弹窗 === */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  width: 80%;
+  max-width: 600rpx;
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+.modal-header {
+  padding: 24rpx;
+  background-color: #F7F7F5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-title {
+  font-size: 32rpx;
+  color: #37352F;
+  font-weight: 600;
+}
+.modal-close {
+  font-size: 40rpx;
+  color: #787774;
+  padding: 0 8rpx;
+}
+.modal-body {
+  padding: 32rpx 24rpx;
+}
+.form-field {
+  margin-bottom: 32rpx;
+}
+.field-label {
+  font-size: 26rpx;
+  color: #37352F;
+  display: block;
+  margin-bottom: 12rpx;
+}
+.field-input {
+  width: 100%;
+  height: 80rpx;
+  background-color: #F7F7F5;
+  border: 1px solid #E9E9E7;
+  border-radius: 8rpx;
+  padding: 0 16rpx;
+  font-size: 28rpx;
+  color: #37352F;
+  box-sizing: border-box;
+}
+.icon-picker {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 16rpx;
+}
+.icon-item {
+  width: 64rpx;
+  height: 64rpx;
+  background-color: #F7F7F5;
+  border: 2px solid transparent;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-selected {
+  background-color: #E8F5E9;
+  border-color: #4CAF50;
+}
+.icon-emoji {
+  font-size: 32rpx;
+}
+.modal-footer {
+  padding: 24rpx;
+  display: flex;
+  gap: 16rpx;
+}
+.btn-cancel {
+  flex: 1;
+  height: 80rpx;
+  background-color: #F7F7F5;
+  border: 1px solid #E9E9E7;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: #37352F;
+  line-height: 80rpx;
+  text-align: center;
+}
+.btn-confirm {
+  flex: 1;
+  height: 80rpx;
+  background-color: #4CAF50;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  color: white;
+  line-height: 80rpx;
+  text-align: center;
+}

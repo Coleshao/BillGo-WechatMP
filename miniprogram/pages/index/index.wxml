@@ -1,0 +1,104 @@
+<view class="index-page">
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading && !initialized}}" class="loading-container flex-center">
+    <text class="loading-text">初始化中...</text>
+  </view>
+
+  <!-- 错误提示 -->
+  <view wx:if="{{error && !loading}}" class="error-banner">
+    <text class="error-text">{{error}}</text>
+    <button class="error-retry" bindtap="initAndLoad">重新加载</button>
+  </view>
+
+  <!-- 主要内容 -->
+  <view wx:if="{{initialized}}" class="index-content">
+
+    <!-- 顶部标题 -->
+    <view class="header">
+      <text class="header-title">资产概览</text>
+    </view>
+
+    <!-- 资产卡片 -->
+    <view class="overview-card card-green">
+      <view class="overview-row">
+        <view class="overview-item">
+          <text class="overview-label">本月收入</text>
+          <text class="overview-value text-green">+¥{{monthIncome}}</text>
+        </view>
+        <view class="overview-divider"></view>
+        <view class="overview-item">
+          <text class="overview-label">本月支出</text>
+          <text class="overview-value">-¥{{monthExpense}}</text>
+        </view>
+      </view>
+      <view class="overview-balance">
+        <text class="balance-label">本月结余</text>
+        <text class="balance-value">¥{{monthBalance}}</text>
+      </view>
+      <view class="overview-count">
+        <text class="count-text">本月共 {{monthRecordCount}} 笔记录</text>
+      </view>
+    </view>
+
+    <!-- 累计统计 -->
+    <view class="summary-card card">
+      <view class="summary-title">累计统计</view>
+      <view class="summary-row">
+        <view class="summary-item">
+          <text class="summary-number text-green">¥{{totalIncome}}</text>
+          <text class="summary-desc">总收入</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-number">¥{{totalExpense}}</text>
+          <text class="summary-desc">总支出</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-number">¥{{totalBalance}}</text>
+          <text class="summary-desc">净结余</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近记录 -->
+    <view class="recent-section">
+      <view class="section-header">
+        <text class="section-title">最近记录</text>
+        <text class="section-more" bindtap="goAllRecords">查看全部 ›</text>
+      </view>
+
+      <view wx:if="{{recentRecords.length === 0}}" class="empty-state">
+        <text class="empty-icon">📝</text>
+        <text class="empty-text">还没有记账记录</text>
+        <text class="empty-hint">点击右下角按钮开始记账</text>
+      </view>
+
+      <view wx:else class="recent-list">
+        <view wx:for="{{recentRecords}}" wx:key="_id" class="recent-item">
+          <view class="recent-left">
+            <text class="recent-icon">{{item.categoryIcon}}</text>
+            <view class="recent-info">
+              <text class="recent-category">{{item.categoryName}}</text>
+              <text wx:if="{{item.note}}" class="recent-note-text">{{item.note}}</text>
+              <text class="recent-date">{{item.dateDisplay}}</text>
+            </view>
+          </view>
+          <text class="recent-amount {{item.type === 'income' ? 'text-green' : ''}}">
+            {{item.type === 'income' ? '+' : '-'}}¥{{item.amount}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="quick-actions">
+    </view>
+
+  </view>
+
+  <!-- 悬浮录入按钮 -->
+  <view wx:if="{{initialized}}" class="fab" bindtap="goRecord">
+    <text class="fab-icon">+</text>
+  </view>
+
+</view>

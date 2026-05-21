@@ -1,0 +1,93 @@
+<view class="mine-page">
+
+  <!-- ========== 已登录用户卡片 ========== -->
+  <view wx:if="{{userInfo}}" class="user-card">
+    <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+    <text class="user-name">{{userInfo.nickname}}</text>
+  </view>
+
+  <!-- ========== 数据统计 ========== -->
+  <view wx:if="{{userInfo}}" class="stats-row">
+    <view class="stats-item">
+      <text class="stats-number">{{totalDays}}</text>
+      <text class="stats-label">记账天数</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-number">{{totalCount}}</text>
+      <text class="stats-label">记账笔数</text>
+    </view>
+  </view>
+
+  <!-- ========== 菜单列表 ========== -->
+  <view wx:if="{{userInfo}}" class="menu-list">
+    <view class="menu-item" data-type="expense" bindtap="goCategoryManage">
+      <text class="menu-icon">📂</text>
+      <text class="menu-text">支出类目管理</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" data-type="income" bindtap="goCategoryManage">
+      <text class="menu-icon">💰</text>
+      <text class="menu-text">收入类目管理</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- ========== 退出登录 ========== -->
+  <view wx:if="{{userInfo}}" class="logout-section">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+
+  <!-- ========== 未登录占位 ========== -->
+  <view wx:if="{{!userInfo && !showAuthSheet}}" class="empty-state">
+    <text class="empty-text">请先授权登录</text>
+  </view>
+
+  <!-- ========== 底部授权弹层 ========== -->
+  <view wx:if="{{showAuthSheet}}" class="auth-overlay" catchtouchmove="preventTouchMove">
+    <view class="auth-sheet">
+      <text class="auth-title">微信授权登录</text>
+      <text class="auth-desc">授权后可使用完整功能，数据仅您可见</text>
+
+      <!-- 头像 -->
+      <view class="auth-avatar-wrap">
+        <button
+          class="auth-avatar-btn"
+          open-type="chooseAvatar"
+          bindchooseavatar="onChooseAvatar"
+        >
+          <image
+            wx:if="{{avatarUrl}}"
+            class="auth-avatar-img"
+            src="{{avatarUrl}}"
+            mode="aspectFill"
+          />
+          <view wx:else class="auth-avatar-placeholder">
+            <text class="auth-avatar-icon">📷</text>
+            <text class="auth-avatar-hint">点击选择头像</text>
+          </view>
+        </button>
+      </view>
+
+      <!-- 昵称 -->
+      <view class="auth-nickname-wrap">
+        <input
+          class="auth-nickname-input"
+          type="nickname"
+          placeholder="请输入昵称"
+          value="{{nickname}}"
+          bindinput="onNicknameInput"
+          bindblur="onNicknameBlur"
+        />
+      </view>
+
+      <!-- 确认按钮 -->
+      <button
+        class="auth-confirm-btn {{canSubmit ? '' : 'auth-confirm-disabled'}}"
+        disabled="{{!canSubmit}}"
+        bindtap="confirmAuth"
+      >确认授权</button>
+    </view>
+  </view>
+
+</view>

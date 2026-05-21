@@ -1,0 +1,202 @@
+<view class="statistics-page">
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container flex-center">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 错误提示 -->
+  <view wx:if="{{error && !loading}}" class="error-banner">
+    <text class="error-text">{{error}}</text>
+    <button class="error-retry" bindtap="fetchData">重新加载</button>
+  </view>
+
+  <!-- 统计内容 -->
+  <view wx:if="{{!loading && trendData.length > 0}}" class="stats-content">
+
+    <!-- 分析模式切换 -->
+    <view class="analysis-tabs">
+      <text
+        class="analysis-tab {{activeAnalysis === 'trend' ? 'analysis-tab-active' : ''}}"
+        data-analysis="trend"
+        bindtap="switchAnalysis"
+      >趋势分析</text>
+      <text
+        class="analysis-tab {{activeAnalysis === 'category' ? 'analysis-tab-active' : ''}}"
+        data-analysis="category"
+        bindtap="switchAnalysis"
+      >类目分布</text>
+    </view>
+
+    <!-- ============ 趋势分析 ============ -->
+    <view wx:if="{{activeAnalysis === 'trend'}}" class="analysis-section">
+
+      <!-- 年份切换 -->
+      <view class="month-selector">
+        <view class="month-nav">
+          <text class="nav-btn" bindtap="prevTrendYear">◀</text>
+          <text class="month-title">{{currentYear}}年</text>
+          <text class="nav-btn" bindtap="nextTrendYear">▶</text>
+        </view>
+      </view>
+
+      <!-- 年度概览卡片 -->
+      <view class="year-summary">
+        <text class="year-title">{{currentYear}}年 收支概览</text>
+        <view class="year-cards">
+          <view class="year-card income-card">
+            <text class="card-label">年收入</text>
+            <text class="card-value">¥{{yearIncome}}</text>
+          </view>
+          <view class="year-card expense-card">
+            <text class="card-label">年支出</text>
+            <text class="card-value">¥{{yearExpense}}</text>
+          </view>
+          <view class="year-card balance-card">
+            <text class="card-label">年结余</text>
+            <text class="card-value {{yearBalancePositive ? 'text-green' : 'text-red'}}">
+              ¥{{yearBalance}}
+            </text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 收支柱状图 -->
+      <view class="chart-section">
+        <text class="chart-section-title">收支趋势</text>
+        <view class="chart-container">
+          <canvas canvas-id="barIncomeExpense" id="barIncomeExpense" class="chart-canvas"></canvas>
+        </view>
+      </view>
+
+      <!-- 结余柱状图 -->
+      <view class="chart-section">
+        <text class="chart-section-title">结余趋势</text>
+        <view class="chart-container">
+          <canvas canvas-id="barBalance" id="barBalance" class="chart-canvas"></canvas>
+        </view>
+      </view>
+
+      <!-- 月度数据表格 -->
+      <view class="month-table">
+        <view class="month-table-header">
+          <text class="mth-cell mth-month">月份</text>
+          <text class="mth-cell mth-income">收入</text>
+          <text class="mth-cell mth-expense">支出</text>
+          <text class="mth-cell mth-balance">结余</text>
+        </view>
+        <view wx:for="{{trendData}}" wx:key="month" class="month-table-row">
+          <text class="mth-cell mth-month">{{item.month}}月</text>
+          <text class="mth-cell mth-income text-green">¥{{item.income}}</text>
+          <text class="mth-cell mth-expense">¥{{item.expense}}</text>
+          <text class="mth-cell mth-balance {{item.balance >= 0 ? 'text-green' : 'text-red'}}">¥{{item.balance}}</text>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- ============ 类目分布 ============ -->
+    <view wx:if="{{activeAnalysis === 'category'}}" class="analysis-section">
+
+      <!-- 月份选择器 -->
+      <view class="month-selector">
+        <view class="month-nav">
+          <text class="nav-btn" bindtap="prevCatMonth">◀</text>
+          <text class="month-title">{{catYear}}年{{catMonth}}月</text>
+          <text class="nav-btn" bindtap="nextCatMonth">▶</text>
+        </view>
+      </view>
+
+      <!-- 总支出 -->
+      <view class="total-expense">
+        <text class="total-label">本月总支出</text>
+        <text class="total-value">¥{{catTotalExpense}}</text>
+      </view>
+
+      <!-- 一级类目饼图 -->
+      <view class="chart-section">
+        <text class="chart-section-title">一级类目占比</text>
+        <view wx:if="{{topLevelData.length > 0}}" class="chart-container">
+          <canvas canvas-id="pieTopLevel" id="pieTopLevel" class="chart-canvas"></canvas>
+        </view>
+        <view wx:if="{{topLevelData.length === 0}}" class="empty-state">
+          <text class="empty-text">本月暂无支出记录</text>
+        </view>
+      </view>
+
+      <!-- 一级类目列表 -->
+      <view wx:if="{{topLevelData.length > 0}}" class="category-rank">
+        <view
+          wx:for="{{topLevelData}}"
+          wx:key="id"
+          class="category-rank-item"
+          data-categoryId="{{item.id}}"
+          data-type="expense"
+          bindtap="drillDownToDetail"
+        >
+          <view class="rank-left">
+            <text class="rank-icon">{{item.icon}}</text>
+            <text class="rank-name">{{item.name}}</text>
+          </view>
+          <view class="rank-right">
+            <text class="rank-amount">¥{{item.amountDisplay}}</text>
+            <text class="rank-pct">{{item.percent}}%</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 二级类目饼图 -->
+      <view wx:if="{{parentOptions.length > 0}}" class="chart-section">
+        <text class="chart-section-title">二级类目占比</text>
+
+        <!-- 父类目切换 -->
+        <scroll-view class="parent-tabs" scroll-x enable-flex>
+          <view
+            wx:for="{{parentOptions}}"
+            wx:key="id"
+            class="parent-tab {{selectedParentId === item.id ? 'parent-tab-active' : ''}}"
+            data-parentid="{{item.id}}"
+            bindtap="switchParent"
+          >
+            <text>{{item.icon}} {{item.name}}</text>
+          </view>
+        </scroll-view>
+
+        <view wx:if="{{subCategoryData.length > 0}}" class="chart-container">
+          <canvas canvas-id="pieSubCategory" id="pieSubCategory" class="chart-canvas"></canvas>
+        </view>
+        <view wx:if="{{subCategoryData.length === 0}}" class="empty-state">
+          <text class="empty-text">该类目本月无二级类目支出</text>
+        </view>
+      </view>
+
+      <!-- 二级类目列表 -->
+      <view wx:if="{{subCategoryData.length > 0}}" class="category-rank">
+        <view
+          wx:for="{{subCategoryData}}"
+          wx:key="name"
+          class="category-rank-item"
+          data-type="expense"
+          bindtap="drillDownToDetail"
+        >
+          <view class="rank-left">
+            <text class="rank-name">{{item.name}}</text>
+          </view>
+          <view class="rank-right">
+            <text class="rank-amount">¥{{item.valueDisplay}}</text>
+            <text class="rank-pct">{{item.pctDisplay}}%</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+
+  </view>
+
+  <!-- 空数据提示 -->
+  <view wx:if="{{!loading && trendData.length === 0 && !error}}" class="empty-state-full">
+    <text class="empty-icon">📊</text>
+    <text class="empty-text">暂无记账数据</text>
+  </view>
+
+</view>

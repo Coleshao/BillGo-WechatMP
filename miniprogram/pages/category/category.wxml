@@ -1,0 +1,117 @@
+<view class="category-page">
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading && categories.length === 0}}" class="loading-container flex-center">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 错误提示 -->
+  <view wx:if="{{error && !loading}}" class="error-banner">
+    <text class="error-text">{{error}}</text>
+    <button class="error-retry" bindtap="fetchCategories">重新加载</button>
+  </view>
+
+  <!-- 类目树 -->
+  <view wx:if="{{!loading || categories.length > 0}}" class="tree-wrap">
+
+    <view wx:for="{{categories}}" wx:key="_id" class="cat-group">
+
+      <!-- 一级类目 -->
+      <view class="cat-row cat-parent">
+        <view class="cat-left">
+          <text class="act-btn act-del" data-id="{{item._id}}" bindtap="deleteCategory">×</text>
+          <text class="act-btn act-add" data-parentid="{{item._id}}" bindtap="addChild">+</text>
+          <text class="cat-icon">{{item.icon}}</text>
+          <text class="cat-name" data-id="{{item._id}}" bindtap="showEdit">{{item.name}}</text>
+          <text wx:if="{{item.isSystem}}" class="sys-tag">系统</text>
+        </view>
+      </view>
+
+      <!-- 二级类目 -->
+      <view wx:if="{{item.children && item.children.length > 0}}" class="cat-children">
+        <view wx:for="{{item.children}}" wx:for-item="child" wx:key="_id" class="cat-row cat-child">
+          <view class="cat-left">
+            <text class="act-btn act-del" data-id="{{child._id}}" bindtap="deleteCategory">×</text>
+            <text class="cat-icon">{{child.icon}}</text>
+            <text class="cat-name" data-id="{{child._id}}" bindtap="showEdit">{{child.name}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 内联新增二级类目 -->
+      <view wx:if="{{addingParentId === item._id}}" class="inline-add">
+        <view class="inline-form">
+          <input class="inline-input" placeholder="名称" value="{{addName}}" bindinput="onAddNameInput" maxlength="10" />
+          <input class="inline-input icon-input" placeholder="输入 emoji 图标" value="{{addIcon}}" bindinput="onAddIconInput" />
+          <scroll-view class="inline-icons" scroll-x enable-flex>
+            <view wx:for="{{iconList}}" wx:key="*this"
+              class="inline-icon-item {{addIcon === item ? 'inline-icon-active' : ''}}"
+              data-icon="{{item}}" bindtap="onSelectAddIcon">
+              <text>{{item}}</text>
+            </view>
+          </scroll-view>
+          <view class="inline-btns">
+            <text class="inline-confirm" bindtap="confirmAddChild">确定</text>
+            <text class="inline-cancel" bindtap="cancelAddChild">取消</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+
+    <!-- 内联新增一级类目 -->
+    <view wx:if="{{addingTopLevel}}" class="inline-add inline-add-top">
+      <view class="inline-form">
+        <input class="inline-input" placeholder="名称" value="{{addName}}" bindinput="onAddNameInput" maxlength="10" />
+        <input class="inline-input icon-input" placeholder="输入 emoji 图标" value="{{addIcon}}" bindinput="onAddIconInput" />
+        <scroll-view class="inline-icons" scroll-x enable-flex>
+          <view wx:for="{{iconList}}" wx:key="*this"
+            class="inline-icon-item {{addIcon === item ? 'inline-icon-active' : ''}}"
+            data-icon="{{item}}" bindtap="onSelectAddIcon">
+            <text>{{item}}</text>
+          </view>
+        </scroll-view>
+        <view class="inline-btns">
+          <text class="inline-confirm" bindtap="confirmAddTopLevel">确定</text>
+          <text class="inline-cancel" bindtap="cancelAddTopLevel">取消</text>
+        </view>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 底部悬浮添加按钮 -->
+  <view class="fab" bindtap="addTopLevel">
+    <text class="fab-icon">+</text>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view wx:if="{{showEditModal}}" class="modal-overlay" bindtap="onCloseModal">
+    <view class="modal-content" catchtap="onStopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">编辑类目</text>
+        <text class="modal-close" bindtap="onCloseModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-field">
+          <text class="field-label">类目名称</text>
+          <input class="field-input" placeholder="最多10个字" value="{{editForm.name}}" data-field="name" bindinput="onEditInputChange" maxlength="10" />
+        </view>
+        <view class="form-field">
+          <text class="field-label">图标</text>
+          <input class="field-input icon-input" placeholder="输入 emoji 图标" value="{{editForm.icon}}" bindinput="onEditIconInput" style="margin-bottom: 16rpx;" />
+          <view class="icon-picker">
+            <view wx:for="{{iconList}}" wx:key="*this" class="icon-item {{editForm.icon === item ? 'icon-selected' : ''}}" data-icon="{{item}}" bindtap="onSelectEditIcon">
+              <text class="icon-emoji">{{item}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="btn-cancel" bindtap="onCloseModal">取消</button>
+        <button class="btn-confirm" bindtap="confirmEdit">确定</button>
+      </view>
+    </view>
+  </view>
+
+</view>

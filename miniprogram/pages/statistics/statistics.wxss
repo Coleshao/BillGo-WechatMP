@@ -1,0 +1,300 @@
+/* pages/statistics/statistics.wxss */
+
+.statistics-page {
+  min-height: 100vh;
+  background-color: #FFFFFF;
+  padding: 0 24rpx 120rpx;
+}
+
+/* === 加载 & 错误 === */
+.loading-container {
+  min-height: 60vh;
+}
+.loading-text {
+  color: #787774;
+  font-size: 28rpx;
+}
+.error-banner {
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin: 32rpx 0;
+  text-align: center;
+}
+.error-text {
+  color: #DC2626;
+  font-size: 28rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+.error-retry {
+  display: inline-block;
+  padding: 8rpx 32rpx;
+  background-color: #DC2626;
+  color: white;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+/* === 分析模式切换 === */
+.analysis-tabs {
+  display: flex;
+  margin: 24rpx 0;
+  background-color: #F7F7F5;
+  border-radius: 8rpx;
+  padding: 8rpx;
+}
+.analysis-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 28rpx;
+  color: #787774;
+  border-radius: 6rpx;
+}
+.analysis-tab-active {
+  background-color: #4CAF50;
+  color: white;
+  font-weight: 600;
+}
+
+/* === 图表 section === */
+.chart-section {
+  margin-bottom: 32rpx;
+}
+.chart-section-title {
+  font-size: 28rpx;
+  color: #37352F;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 16rpx;
+}
+.chart-container {
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  height: 420rpx;
+}
+.chart-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* === 年度概览 === */
+.year-summary {
+  margin-bottom: 32rpx;
+}
+.year-title {
+  font-size: 28rpx;
+  color: #37352F;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 16rpx;
+}
+.year-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+.year-card {
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  text-align: center;
+}
+.income-card {
+  background-color: #E8F5E9;
+  border: 1px solid #81C784;
+}
+.expense-card {
+  background-color: #FFF3E0;
+  border: 1px solid #FFB74D;
+}
+.balance-card {
+  grid-column: 1 / -1;
+  background-color: #F7F7F5;
+  border: 1px solid #E9E9E7;
+}
+.card-label {
+  font-size: 24rpx;
+  color: #787774;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.card-value {
+  font-size: 36rpx;
+  color: #37352F;
+  font-weight: 600;
+}
+
+.text-green { color: #4CAF50; }
+.text-red { color: #DC2626; }
+
+/* === 月度数据表格 === */
+.month-table {
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.month-table-header {
+  display: flex;
+  background-color: #E9E9E7;
+  padding: 16rpx 20rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #787774;
+}
+.month-table-row {
+  display: flex;
+  padding: 16rpx 20rpx;
+  border-bottom: 1px solid #E9E9E7;
+  font-size: 26rpx;
+}
+.month-table-row:last-child {
+  border-bottom: none;
+}
+.mth-cell {
+  flex: 1;
+  text-align: center;
+}
+.mth-month {
+  flex: 0.6;
+  text-align: left;
+}
+.mth-income { color: #37352F; }
+.mth-expense { color: #37352F; }
+.mth-balance { font-weight: 600; }
+
+/* === 月份选择器（类目分布） === */
+.month-selector {
+  padding: 16rpx 0 24rpx;
+}
+.month-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32rpx;
+}
+.nav-btn {
+  font-size: 32rpx;
+  color: #4CAF50;
+  padding: 8rpx 16rpx;
+}
+.month-title {
+  font-size: 32rpx;
+  color: #37352F;
+  font-weight: 600;
+}
+
+/* === 总支出 === */
+.total-expense {
+  text-align: center;
+  padding: 20rpx;
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+  margin-bottom: 32rpx;
+}
+.total-label {
+  font-size: 24rpx;
+  color: #787774;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.total-value {
+  font-size: 44rpx;
+  color: #DC2626;
+  font-weight: 700;
+}
+
+/* === 类目排行列表 === */
+.category-rank {
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+  margin-bottom: 32rpx;
+}
+.category-rank-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-bottom: 1px solid #E9E9E7;
+}
+.category-rank-item:last-child {
+  border-bottom: none;
+}
+.rank-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.rank-icon {
+  font-size: 28rpx;
+}
+.rank-name {
+  font-size: 28rpx;
+  color: #37352F;
+}
+.rank-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.rank-amount {
+  font-size: 28rpx;
+  color: #37352F;
+  font-weight: 600;
+}
+.rank-pct {
+  font-size: 22rpx;
+  color: #787774;
+  background-color: #E9E9E7;
+  padding: 4rpx 10rpx;
+  border-radius: 4rpx;
+}
+
+/* === 父类目切换标签 === */
+.parent-tabs {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+  white-space: nowrap;
+  overflow-x: auto;
+  padding-bottom: 8rpx;
+}
+.parent-tab {
+  padding: 12rpx 24rpx;
+  background-color: #F7F7F5;
+  border: 1px solid #E9E9E7;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #787774;
+  flex-shrink: 0;
+}
+.parent-tab-active {
+  background-color: #E8F5E9;
+  border-color: #81C784;
+  color: #2E7D32;
+  font-weight: 500;
+}
+
+/* === 空态 === */
+.empty-state {
+  text-align: center;
+  padding: 48rpx 0;
+  background-color: #F7F7F5;
+  border-radius: 12rpx;
+}
+.empty-state-full {
+  text-align: center;
+  padding: 160rpx 0;
+}
+.empty-icon {
+  font-size: 64rpx;
+  display: block;
+  margin-bottom: 16rpx;
+}
+.empty-text {
+  font-size: 28rpx;
+  color: #787774;
+}
